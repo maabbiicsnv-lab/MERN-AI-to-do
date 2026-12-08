@@ -1,0 +1,22 @@
+# Render Blueprint — deploys the whole app as ONE free web service
+# (Express API + built React frontend served as static files).
+# Usage: push repo to GitHub → Render Dashboard → New → Blueprint → pick this repo.
+services:
+  - type: web
+    name: todo-mern
+    runtime: node
+    plan: free
+    buildCommand: npm run render:build
+    startCommand: npm run render:start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Do NOT set PORT — Render injects it and the app binds to it.
+      # Set this in the Render dashboard (secret): your Atlas connection string
+      - key: MONGODB_URI
+        sync: false
+      # Same-origin app, so CORS allows nothing cross-origin in production;
+      # set to your Render URL for tidiness.
+      - key: CLIENT_ORIGIN
+        sync: false
